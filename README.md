@@ -1,1 +1,1 @@
-# MyFitnessRank Backend
+# MyRunRank Backend

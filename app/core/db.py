@@ -2,7 +2,7 @@
 
 from sqlmodel import SQLModel, create_engine, Session
 
-DATABASE_URL = "sqlite:///./MyFitnessRank.db"
+DATABASE_URL = "sqlite:///./MyRunRank.db"
 engine = create_engine(DATABASE_URL, echo=True)
 
 def get_session():
