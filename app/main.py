@@ -13,7 +13,7 @@ async def lifespan(app: FastAPI):
     yield
     # shutdown code here (optional)
 
-app = FastAPI(root_path="/MyRunRank", lifespan=lifespan)
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -30,4 +30,4 @@ app.add_middleware(
 async def root():
     return {"message": "Hello from MyRunRank backend!"}
 
-app.include_router(running_route.router)
+app.include_router(running_route.router, prefix="/MyRunRank")

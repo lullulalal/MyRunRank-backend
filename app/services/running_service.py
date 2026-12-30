@@ -116,62 +116,6 @@ class RunningAnalyzer:
             age_range_end=age_group[1]
         )
 
-
-    # def _make_histogram(self, bins: List[RunningPercentileBin], age_group: tuple[int, int]) -> HistogramResult:
-    #     if not bins:
-    #         return HistogramResult(bins=[], user_percentile=0.0)
-
-    #     # 1. make synthetic records
-    #     synthetic: List[float] = []
-    #     for b in bins:
-    #         if b.count <= 0 or b.finish_seconds_max == b.finish_seconds_min:
-    #             continue
-    #         step = (b.finish_seconds_max - b.finish_seconds_min) / b.count
-    #         synthetic.extend([b.finish_seconds_min + i * step for i in range(b.count)])
-
-    #     if not synthetic:
-    #         return HistogramResult(bins=[], user_percentile=0.0)
-
-    #     # 2. sort synthetic records
-    #     synthetic.sort()
-    #     total = len(synthetic)
-
-    #     # 3. calculate user percentile
-    #     faster = sum(1 for r in synthetic if r < self.request.record_seconds)
-    #     user_percentile = round((faster / total) * 100, 2)
-
-    #     # 4. make time-based histogram bins
-    #     result_bins: List[HistogramBin] = []
-
-    #     min_time = math.floor(min(synthetic))
-    #     max_time = math.ceil(max(synthetic))
-    #     num_bins = 15
-    #     bin_size = math.ceil((max_time - min_time) / num_bins)
-
-    #     for i in range(num_bins):
-    #         bin_start_sec = min_time + i * bin_size
-    #         bin_end_sec = bin_start_sec + bin_size
-
-    #         segment = [r for r in synthetic if bin_start_sec <= round(r) < bin_end_sec]
-    #         count = len(segment)
-    #         percent = round((count / total) * 100, 2) if total > 0 else 0.0
-
-    #         is_user_bin = bin_start_sec <= self.request.record_seconds < bin_end_sec
-    #         if i == 0 and self.request.record_seconds < bin_end_sec:
-    #             is_user_bin = True
-    #         elif i == num_bins - 1 and self.request.record_seconds >= bin_start_sec:
-    #             is_user_bin = True
-
-    #         result_bins.append(HistogramBin(
-    #             time_range_start=bin_start_sec,
-    #             time_range_end=bin_end_sec,
-    #             percent=percent,
-    #             count=count,
-    #             is_user_bin=is_user_bin
-    #         ))
-
-    #     return HistogramResult(bins=result_bins, user_percentile=user_percentile, age_range_start=age_group[0], age_range_end=age_group[1])
-
     def _get_age_group_range(self, age: int) -> tuple[int, int]:
         AGE_GROUPS = [(0, 9)] + [(a, a + 4) for a in range(10, 75, 5)] + [(75, 99)]
         for start, end in AGE_GROUPS:
